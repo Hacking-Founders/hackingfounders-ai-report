@@ -29,4 +29,5 @@
 | `agentic-dojo-logo.svg` | Official Agentic Dojo partner vector logo. |
 | `bg-hero-leaders.jpg`, `bg-agency-3-0.jpg`, `bg-sovereign-matrix.jpg` | Custom duotone editorial background illustrations. |
 | `spencer-gallagher.jpg`, `russ-shaw.jpg`, `ken-valledy.jpg`, `nathan-lomax.jpg`, `jamie-woodbridge.jpg` | Guest speaker portrait photographs. |
+| `tools/build-ebook.mjs` | Script that rebuilds the eBook PDF from `index.html` (see the comments at the top for how to run it). |
 | `CNAME` | GitHub Pages custom subdomain configuration (`aireport.hackingfounders.com`). |
