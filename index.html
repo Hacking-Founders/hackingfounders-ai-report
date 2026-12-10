@@ -447,8 +447,12 @@
       }
     }
 
+    /* Scorecard footer with the assessment link: only shown in the printed / saved PDF */
+    .scorecard-print-footer { display: none; }
+
     /* Agentic Dojo V2 Assessment Print Styles */
     @media print {
+      .scorecard-print-footer { display: block !important; }
       @page {
         size: A4 portrait;
         margin: 12mm;
@@ -2202,6 +2206,14 @@
               <span>Direct contact: hi@agenticdojo.ai</span>
               <button id="report-restart-btn" type="button" class="underline hover:text-white cursor-pointer">Retake Diagnostic</button>
             </div>
+          </div>
+
+          <!-- Print-only footer: keeps a link back to the assessment in the saved PDF scorecard -->
+          <div class="scorecard-print-footer border-t-2 border-dojo-black pt-4 text-sm text-dojo-black">
+            <p class="font-bold">Retake or share this assessment:
+              <a href="https://aireport.hackingfounders.com/#assessment" class="text-primary underline">aireport.hackingfounders.com/#assessment</a>
+            </p>
+            <p class="text-xs mt-1">The Agency AI Edge Report · Hacking Founders in partnership with Agentic Dojo</p>
           </div>
 
         </div>
