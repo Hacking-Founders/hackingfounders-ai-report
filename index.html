@@ -447,8 +447,12 @@
       }
     }
 
+    /* Scorecard footer with the assessment link: only shown in the printed / saved PDF */
+    .scorecard-print-footer { display: none; }
+
     /* Agentic Dojo V2 Assessment Print Styles */
     @media print {
+      .scorecard-print-footer { display: block !important; }
       @page {
         size: A4 portrait;
         margin: 12mm;
@@ -1713,7 +1717,7 @@
               </p>
 
               <!-- Quick-launch Work Email Gate directly on Slide 10 (syncs straight into #assessment-modal) -->
-              <div class="bg-[#1A1D21] p-4 border-2 border-white/20 mb-5">
+              <div id="slide10-email-gate" class="bg-[#1A1D21] p-4 border-2 border-white/20 mb-5">
                 <label for="slide10-quick-email" class="font-label-caps text-[11px] text-[#FFD700] uppercase tracking-wider block mb-2">
                   Enter Agency Work Email to Initialize Live Telemetry
                 </label>
@@ -1743,9 +1747,9 @@
             </div>
 
             <div class="relative z-10">
-              <button type="button" data-assessment-trigger class="w-full bg-[#1A1D21] text-white px-6 py-4 font-headline-md text-sm sm:text-base uppercase hover:bg-white hover:text-[#1A1D21] transition-colors duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] border-2 border-[#1A1D21] cursor-pointer text-center font-bold">
+              <a href="https://aireport.hackingfounders.com/#assessment" data-assessment-trigger class="block w-full bg-[#1A1D21] text-white px-6 py-4 font-headline-md text-sm sm:text-base uppercase hover:bg-white hover:text-[#1A1D21] transition-colors duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] border-2 border-[#1A1D21] cursor-pointer text-center font-bold">
                 GET MY FREE AI READINESS ASSESSMENT
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -2202,6 +2206,14 @@
               <span>Direct contact: hi@agenticdojo.ai</span>
               <button id="report-restart-btn" type="button" class="underline hover:text-white cursor-pointer">Retake Diagnostic</button>
             </div>
+          </div>
+
+          <!-- Print-only footer: keeps a link back to the assessment in the saved PDF scorecard -->
+          <div class="scorecard-print-footer border-t-2 border-dojo-black pt-4 text-sm text-dojo-black">
+            <p class="font-bold">Retake or share this assessment:
+              <a href="https://aireport.hackingfounders.com/#assessment" class="text-primary underline">aireport.hackingfounders.com/#assessment</a>
+            </p>
+            <p class="text-xs mt-1">The Agency AI Edge Report · Hacking Founders in partnership with Agentic Dojo</p>
           </div>
 
         </div>

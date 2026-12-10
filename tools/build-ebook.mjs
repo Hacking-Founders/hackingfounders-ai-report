@@ -52,6 +52,13 @@ for (let i = 0; i < total; i++) {
       }
       tag.textContent = `PAGE ${pad(i + 1)} / ${pad(total)}`;
     }
+    // The email form can't work in a PDF: swap it for a clickable link to the assessment
+    const gate = document.getElementById('slide10-email-gate');
+    if (gate && !gate.dataset.ebook) {
+      gate.dataset.ebook = '1';
+      gate.innerHTML = `<span class="font-label-caps text-[11px] text-[#FFD700] uppercase tracking-wider block mb-2">Take the assessment online</span>
+        <a href="https://aireport.hackingfounders.com/#assessment" class="block font-mono font-bold text-[15px] text-white underline underline-offset-4 whitespace-nowrap">aireport.hackingfounders.com/#assessment</a>`;
+    }
     // eBook look: no curved slide dividers, header/footer span the full page width
     document.querySelectorAll('svg[viewBox="0 0 1440 60"]').forEach(el => el.style.display = 'none');
     document.querySelectorAll('header.deck-header > div, #deck-footer > div').forEach(el => el.style.maxWidth = 'none');
